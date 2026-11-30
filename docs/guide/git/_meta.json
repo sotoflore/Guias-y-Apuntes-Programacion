@@ -6,6 +6,11 @@
     },
     {
         "type": "file",
+        "name": "cambiar-cuenta",
+        "label": "Cambiar de cuenta de GitHub"
+    },
+    {
+        "type": "file",
         "name": "configurar-cuentas",
         "label": "Configuar cuentas con SSH"
     }

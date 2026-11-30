@@ -83,7 +83,7 @@ Es un servicio que permite ***aumentar o disminuir automáticamente la cantidad 
 * Puede utilizar políticas de escalado
 * Se puede combinar con Elastic Load Balancing
 
-> **RECUERDA:** EC2 Auto Scaling = **ajusta automáticamente la cantidad de instancias EC2 según la demanda**.EC2 Auto Scaling no balancea el tráfico. Su función principal es ajustar la cantidad de instancias. Para distribuir tráfico entre ellas normalmente se utiliza Elastic Load Balancing (ELB). **Por ejemplo**, si una aplicación recibe mucho tráfico durante el día, Auto Scaling puede agregar instancias EC2. Cuando disminuye el tráfico, puede eliminarlas.
+> **RECUERDA:** EC2 Auto Scaling = **ajusta automáticamente la cantidad de instancias EC2 según la demanda**. EC2 Auto Scaling no balancea el tráfico. Su función principal es ajustar la cantidad de instancias. Para distribuir tráfico entre ellas normalmente se utiliza Elastic Load Balancing (ELB). **Por ejemplo**, si una aplicación recibe mucho tráfico durante el día, Auto Scaling puede agregar instancias EC2. Cuando disminuye el tráfico, puede eliminarlas.
 > **Truco de examen:** Si la pregunta habla de **agregar o eliminar automáticamente instancias EC2 según la demanda**, piensa en **EC2 Auto Scaling**.
 
 ### 3. Elastic Load Balancing (ELB)
@@ -101,7 +101,7 @@ Elastic Load Balancing (Equilibrio de carga elástico) es un servicio que **dist
 - Actúa a nivel regional y mitiga sobrecargas (incluso algún tipo de ataques).
 * Se integra con EC2 Auto Scaling
 
-> **RECUERDA:** ELB = **distribuye el tráfico entre servidores**. Elastic Load Balancing distribuye automáticamente las solicitudes entrantes entre múltiples recursos para mejorar la disponibilidad, escalabilidad y rendimiento de una aplicación. ELB no crea ni elimina instancias EC2. Esa función corresponde a EC2 Auto Scaling
+> **RECUERDA:** ELB = **distribuye el tráfico entre servidores**. Elastic Load Balancing distribuye automáticamente las solicitudes entrantes entre múltiples recursos para mejorar la disponibilidad, escalabilidad y rendimiento de una aplicación. ELB no crea ni elimina instancias EC2. Esa función corresponde a EC2 Auto Scaling.
 > **Truco de examen:** Si una aplicación tiene varias instancias EC2 y necesitas distribuir las solicitudes entre ellas, piensa en **Elastic Load Balancing**.
 
 ### 4. Amazon SNS
@@ -121,7 +121,7 @@ Amazon SNS (Simple Notification Service) es un servicio de ***mensajería y publ
 
 > **RECUERDA:** SNS = **enviar/distribuir notificaciones y mensajes a múltiples destinatarios.**.
 > **Ejemplo:** Una aplicación genera un evento "pedido realizado". SNS puede distribuir ese evento a diferentes sistemas interesados.
-> **Truco de examen:** Si la pregunta habla de nviar una notificación a múltiples suscriptores, piensa en **SNS**.
+> **Truco de examen:** Si la pregunta habla de enviar una notificación a múltiples suscriptores, piensa en **SNS**.
 
 ### 5. Amazon SES
 
@@ -207,24 +207,24 @@ Es un servicio administrado que ***permite ejecutar trabajos de procesamiento po
 * Puede utilizar diferentes tipos de recursos de computación
 -  Programa, administra y escala automáticamente los recursos de computación
 
-> **RECUERDA:** AWS Batch = **ejecutar trabajos por lotes a gran escala de forma automática.**.
+> **RECUERDA:** AWS Batch = **ejecutar trabajos por lotes a gran escala de forma automática**.
 > **Truco de examen:** Si la pregunta habla de procesamiento por lotes, simulaciones, análisis o trabajos programados, piensa en **AWS Batch**.
 
 ### 10. Amazon Lightsail
 
-Es un servicio de nube que ofrece ***servidores privados virtuales (virtual private servers, VPS), almacenamiento, bases de datos y redes*** a un precio mensual predecible. Está orientado especialmente a usuarios que quieren una experiencia más sencilla que trabajar directamente con EC2
+Es un servicio de nube que ofrece ***servidores privados virtuales (virtual private servers, VPS), almacenamiento, bases de datos y redes*** a un precio mensual predecible. Está orientado especialmente a usuarios que quieren una experiencia más sencilla que trabajar directamente con EC2.
 
-**Categoría:** Computación / VPS (servidores virtuales)
+**Categoría:** Computación / VPS (servidores privados virtuales)
 
 **Clave para el examen:**
 
-* Recursos preconfigurados
-* Precio predecible
-* Ideal para aplicaciones pequeñas
+* Recursos preconfigurados.
+* Precio predecible.
+* Ideal para aplicaciones pequeñas.
 * Alojar páginas web y aplicaciones sencillas.
 - Ejecutar WordPress y otros CMS.
 - Crear entornos pequeños de desarrollo.
-* Alternativa simplificada a EC2
+* Alternativa simplificada a EC2.
 
 > **RECUERDA:** Lightsail = **AWS fácil para proyectos sencillos**. Piensa en Lightsail como un VPS simplificado de AWS. Lightsail no reemplaza a EC2. Está pensado principalmente para aplicaciones y cargas de trabajo simples, donde no necesitas toda la complejidad y flexibilidad de EC2.
 > **Truco de examen:** Si una pequeña empresa necesita ejecutar un sitio web sencillo y busca simplicidad y precios predecibles, piensa en **Lightsail**.
@@ -266,20 +266,20 @@ Es un servicio de computación sin servidor (serverless) que ***ejecuta código 
 
 ### 1. Amazon ECR
 
-Amazon ECR (Elastic Container Registry) es un ***registro administrado de imágenes de contenedores*** que ***permite almacenar, administrar y desplegar imágenes*** Docker y OCI (Open Container Initiative). Se integra directamente con servicios como ECS y EKS.
+Amazon ECR (Elastic Container Registry) es un servicio de ***registro administrado de imágenes de contenedores*** que ***permite almacenar, administrar y desplegar imágenes*** Docker y OCI (Open Container Initiative). Se integra directamente con servicios como ECS y EKS.
 
 **Categoría:** Registro de imágenes / Contenedores
 
 **Clave para el examen:**
 
-* Almacena imágenes de contenedores
+* Almacena imágenes de contenedores.
 - Proporcionar imágenes a servicios como ECS y EKS.
-* Registro privado administrado
-* Compatible con imágenes Docker y OCI
-* Se integra con ECS y EKS
-* Puede utilizarse en procesos CI/CD
+* Registro privado administrado.
+* Compatible con imágenes Docker y OCI.
+* Se integra con ECS y EKS.
+* Puede utilizarse en procesos CI/CD.
 
-> **RECUERDA:** Amazon ECR = **almacena y administra imágenes de contenedores.**. Amazon ECR NO ejecuta los contenedores. Amazon ECR guarda las imágenes. **Por ejemplo**, Supongamos que tienes una aplicación Node.js y creas su imagen Docker. Amazon ECR almacena las imágenes para que otros servicios de AWS puedan descargarlas y ejecutarlas.
+> **RECUERDA:** Amazon ECR = **almacena y administra imágenes de contenedores**. Amazon ECR NO ejecuta los contenedores. Amazon ECR guarda las imágenes. **Por ejemplo**, Supongamos que tienes una aplicación Node.js y creas su imagen Docker. Amazon ECR almacena las imágenes para que otros servicios de AWS puedan descargarlas y ejecutarlas.
 
 ### 2. Amazon ECS
 
@@ -292,11 +292,11 @@ Amazon ECS (Elastic Container Service) es un servicio de ***orquestación de con
 
 **Clave para el examen:**
 
-* Servicio de contenedores de AWS
-* No requiere administrar Kubernetes
+* Servicio de contenedores de AWS.
+* No requiere administrar Kubernetes.
 - Ejecutar contenedores.
 - Escalar la cantidad de contenedores.
-* Integración con otros servicios AWS
+* Integración con otros servicios AWS.
 
 > **RECUERDA:** Amazon ECS = **servicio que administra y ejecuta tus contenedores. Orquestador de contenedores de AWS**.
 > **Truco de examen:** Si quieres ejecutar contenedores y no necesitas Kubernetes, piensa en **ECS**.

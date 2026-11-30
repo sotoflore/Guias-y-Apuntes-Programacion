@@ -1,0 +1,141 @@
+import { Steps } from '@rspress/core/theme';
+import { Tab, Tabs } from '@rspress/core/theme';
+
+# Cambiar de cuenta de GitHub
+
+Aprender a configurar y alternar entre diferentes cuentas de GitHub en un mismo equipo Windows, permitiendo trabajar con repositorios personales y empresariales.
+
+Esto permite trabajar con repositorios de diferentes organizaciones utilizando las credenciales y la identidad correspondientes a cada proyecto.
+
+:::info ¿Por qué ocurre este problema?
+Cuando haces `git push` o `git clone` por HTTPS, Git usa el **Git Credential Manager** de Windows, que guarda **una sola credencial** para `github.com`. Si esa credencial es tu cuenta personal e intentas subir código a un repositorio de la empresa, GitHub te rechazará (error 403 o 404) porque tu cuenta personal no tiene permisos.
+
+La solución tiene dos partes:
+
+1. **Identidad** (`user.name` y `user.email`): define quién aparece como autor de los commits.
+2. **Autenticación** (credenciales o clave SSH): define con qué cuenta de GitHub te conectas.
+
+:::
+
+## Pasos a seguir
+
+Nuestro objetivo será configurar y cambiar la cuenta personal a la de empresa, esto porque tenemos configurado nuestra cuenta personal y necesitamos configurar la cuenta de empresa, para ello usaremos la siguiente cuenta: 
+
+| Cuenta   | Nombre          | Correo                      |
+| -------- | --------------- | --------------------------- |
+| Empresa  | Francisco Soto  | `empresa@empresa.com`         |
+
+
+<Steps>
+
+### Eliminar las credenciales almacenadas de GitHub
+
+Windows guarda tu sesión actual de GitHub en el **Administrador de credenciales**. Hay que borrarla para que Git te pida iniciar sesión de nuevo con la cuenta correcta.
+
+![Administrador de credenciales](/git-img/cambiar-cuenta-git.jpg)
+
+1. Abre el menú **Inicio** y busca **Administrador de credenciales**.
+2. Entra en **Credenciales de Windows**.
+3. En la sección **Credenciales genéricas**, busca las entradas que digan `git:https://github.com`.
+4. Haz clic en la entrada para expandirla y pulsa **Quitar**. Confirma la eliminación.
+
+Esto permitirá que **Git Credential Manager** solicite nuevamente las credenciales cuando necesites autenticarte.
+
+:::info Importante
+Eliminar las credenciales almacenadas no elimina tu cuenta de GitHub ni tus repositorios. Solamente elimina la información de autenticación guardada en Windows.
+:::
+
+### Configurar la identidad de Git para la cuenta empresarial
+
+Git permite configurar un nombre y un correo electrónico que se utilizarán para identificar al autor de los commits. Para configurar la identidad empresarial, ejecuta los siguientes comandos:
+
+```bash
+git config --global user.name "Francisco Soto"
+git config --global user.email "empresa@empresa.com"
+```
+¿Qué hace cada comando?
+
+- `git config --global user.name`: establece el nombre del autor de los commits para todos los repositorios, salvo que exista una configuración local que lo sobrescriba.
+- `git config --global user.email`: establece el correo electrónico que se asociará a los commits.
+
+:::warning Importante
+La opción `--global` aplica esta configuración a todos los repositorios del usuario actual de Windows.
+:::
+
+Si quieres que la identidad empresarial se aplique únicamente a un proyecto, ejecuta los comandos dentro de su directorio y omite `--global`:
+
+```bash
+git config user.name "Francisco Soto"
+git config user.email "empresa@empresa.com"
+```
+
+### Verificar la configuración de Git
+
+Para comprobar que los datos se configuraron correctamente, ejecuta:
+
+```bash
+git config --global user.name
+git config --global user.email
+```
+
+También puedes consultar toda la configuración relacionada con la identidad:
+
+```bash
+git config --list
+```
+
+:::info
+Si ejecutas los comandos sin `--global`, Git mostrará la configuración efectiva del repositorio actual, teniendo en cuenta las configuraciones locales y globales.
+:::
+
+### Iniciar sesión con la cuenta empresarial de GitHub
+
+Una vez eliminadas las credenciales anteriores, puedes iniciar sesión con la cuenta empresarial utilizando Git Credential Manager. Ejecuta:
+
+```bash
+git credential-manager github login
+```
+
+Esto abrirá una ventana del navegador (o un cuadro de diálogo). **Importante:** asegúrate de iniciar sesión con la cuenta de GitHub que quieres usar (la de empresa, en este caso).
+
+Sigue las instrucciones que aparecen en la terminal:
+
+1. Selecciona GitHub.com si te solicita elegir el proveedor.
+2. Selecciona el método de autenticación indicado.
+3. Si se abre el navegador, inicia sesión con tu cuenta empresarial.
+4. Autoriza el acceso solicitado.
+5. Regresa a la terminal y verifica que el proceso haya finalizado correctamente.
+
+A partir de ese momento, **Git Credential Manager** podrá utilizar las credenciales de la cuenta empresarial para autenticarte con GitHub.
+
+:::tip
+Si el navegador abre automáticamente con tu cuenta personal ya iniciada, cierra sesión en GitHub desde el navegador o abre la ventana de inicio de sesión en una **ventana de incógnito**, para evitar autenticarte con la cuenta equivocada.
+:::
+
+### Verificar la cuenta autenticada
+Puedes consultar las cuentas de GitHub autenticadas mediante:
+
+```bash
+gh auth status
+```
+
+Este comando pertenece a GitHub CLI (gh), por lo que debes tenerlo instalado para utilizarlo.
+
+Comandos útiles del credential manager:
+
+```bash
+git credential-manager github list      # ver cuentas guardadas
+git credential-manager github logout    # cerrar sesión de una cuenta
+```
+
+### (opcional) Crear una clave SSH
+
+Si prefieres no depender del credential manager, o quieres tener ambas cuentas activas al mismo tiempo, usa una clave SSH por cuenta. [Ver guía de configuración SSH](./configurar-cuentas.mdx)
+
+</Steps>
+
+:::info Configurar nuevamente la cuenta personal
+Si necesitas regresar a tu cuenta personal, repite todos los pasos anteriores para tu cuenta personal.
+:::
+
+Si trabajas habitualmente con cuentas personales y empresariales, considera utilizar configuraciones locales por repositorio o perfiles SSH independientes. Así evitarás tener que eliminar y volver a registrar credenciales cada vez que cambies de proyecto.
